@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import AdminHeader from './components/AdminHeader';
+import AdminLockModal from './components/AdminLockModal';
 import EditTransactionModal from './components/EditTransactionModal';
 import Footer from './components/Footer';
 import Header from './components/Header';
@@ -52,6 +53,7 @@ function App() {
   const [activePage, setActivePage] = useState('dashboard');
   const [authMode, setAuthMode] = useState(null);
   const [isAdminMode, setIsAdminMode] = useState(false);
+  const [showAdminLock, setShowAdminLock] = useState(false);
   const [adminSearch, setAdminSearch] = useState('');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [period, setPeriod] = useState('monthly');
@@ -325,7 +327,7 @@ function App() {
             expenseTotal={summary.expense}
             currentUser={currentUser}
             onLogout={handleLogout}
-            onOpenAdmin={() => setIsAdminMode(true)}
+            onOpenAdmin={() => setShowAdminLock(true)}
           />
 
           <main className="flex-1 p-3 sm:p-5 lg:p-6 max-w-7xl w-full mx-auto">
@@ -352,6 +354,16 @@ function App() {
           <TermsModal
             onAccept={() => setShowTermsModal(false)}
             onClose={() => setShowTermsModal(false)}
+          />
+        )}
+
+        {showAdminLock && (
+          <AdminLockModal
+            onUnlock={() => {
+              setShowAdminLock(false);
+              setIsAdminMode(true);
+            }}
+            onClose={() => setShowAdminLock(false)}
           />
         )}
       </div>
